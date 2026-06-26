@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>AI Resume Screening System</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            text-align: center;
+        }
+
+        .container {
+            background: white;
+            width: 50%;
+            margin: auto;
+            margin-top: 50px;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px gray;
+        }
+
+        textarea {
+            width: 90%;
+            padding: 10px;
+        }
+
+        input[type="file"] {
+            margin-top: 10px;
+        }
+
+        button {
+            margin-top: 15px;
+            padding: 10px 20px;
+            background-color: green;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        button:hover {
+            background-color: darkgreen;
+        }
+
+        #fileCount {
+            margin-top: 10px;
+            font-weight: bold;
+            color: #333;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>AI Resume Screening System</h1>
+
+        <form action="/upload" method="POST" enctype="multipart/form-data">
+
+            <h3>Job Description</h3>
+            <textarea name="job_desc" rows="6" placeholder="Enter job description..."></textarea>
+
+            <h3>Upload Resumes (PDF)</h3>
+
+            <!-- MULTI FILE UPLOAD -->
+            <input type="file" name="resumes" id="resumeFiles" multiple accept=".pdf">
+
+            <p id="fileCount">No files selected</p>
+
+            <button type="submit">Analyze Resumes</button>
+
+        </form>
+
+    </div>
+
+    <script>
+        const input = document.getElementById("resumeFiles");
+        const fileCountText = document.getElementById("fileCount");
+
+        input.addEventListener("change", function () {
+            let count = input.files.length;
+            fileCountText.innerText = count + " file(s) selected";
+        });
+    </script>
+
+</body>
+
+</html>
